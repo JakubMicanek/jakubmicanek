@@ -1,0 +1,119 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 0;
+}
+
+.logo {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.logoAccent {
+  color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  list-style: none;
+}
+
+.link {
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--text-soft);
+}
+
+.link:hover {
+  color: var(--text);
+}
+
+.primary {
+  display: inline-block;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: filter 0.15s;
+}
+
+.primary:hover {
+  filter: brightness(1.1);
+}
+
+.languages {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  margin-top: 1px;
+}
+
+.language,
+.languageActive {
+  padding: 0.45rem 0.6rem;
+}
+
+.language {
+  color: var(--muted);
+}
+
+.language:hover {
+  color: var(--text);
+}
+
+.languageActive {
+  background: var(--bubble);
+  color: var(--accent);
+}
+
+/* Mobile: logo top-left, languages top-right, the other items on a row below. */
+@media (max-width: 500px) {
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo languages"
+      "nav nav";
+    row-gap: 1rem;
+  }
+
+  .logo {
+    grid-area: logo;
+  }
+
+  /* Let nav and languages become grid items of .header directly. */
+  .actions {
+    display: contents;
+  }
+
+  .languages {
+    grid-area: languages;
+  }
+
+  .nav {
+    grid-area: nav;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
