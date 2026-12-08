@@ -24,7 +24,7 @@ export const navItems: NavItem[] = [
   },
   {
     labelKey: "downloadCv",
-    href: (locale) => `/jakubmicanek-${locale}.pdf`, // TODO: add PDFs to /public
+    href: (locale) => `/jakubmicanek-${locale}.pdf`,
     variant: "primary",
     download: true,
   },
