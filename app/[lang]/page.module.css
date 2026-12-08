@@ -1,0 +1,108 @@
+.main {
+  /* Fills the space below the header. Free vertical space is split
+     35 % above / 65 % below (the ::before/::after spacers), so the content
+     sits a bit above centre. On short screens there is no free space and
+     the top padding is the minimum gap under the header. */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+  text-align: center;
+}
+
+.main::before,
+.main::after {
+  content: "";
+}
+
+.main::before {
+  flex: 35;
+}
+
+.main::after {
+  flex: 65;
+}
+
+.tagline {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.name {
+  margin-top: 0.75rem;
+  font-size: clamp(2.25rem, 6vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin: 0.9rem 0 2.25rem;
+  font-size: 1.05rem;
+  color: var(--text-soft);
+}
+
+.main>section {
+  text-align: left;
+}
+
+.footer {
+  width: 100%;
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 900px) {
+  .contact {
+    max-width: 320px;
+    margin-inline: auto;
+  }
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.contactLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.key {
+  color: var(--muted);
+}
+
+.value {
+  font-weight: 600;
+}
+
+.contactLink {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+.contactLink:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.disclaimer {
+  margin-top: 1.75rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}

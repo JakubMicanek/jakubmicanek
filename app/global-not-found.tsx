@@ -1,16 +1,27 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { defaultLocale } from "@/i18n/config";
+import "./globals.css";
+import styles from "./global-not-found.module.css";
 
-export default function NotFound() {
-    return (
-        <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-8 text-center">
-            <h1 className="text-6xl font-bold">404</h1>
-            <p className="text-lg text-gray-500">Page not found.</p>
-            <Link
-                href="/"
-                className="rounded-md bg-black px-4 py-2 text-white hover:bg-gray-800"
-            >
-                Back to home
-            </Link>
+export const metadata: Metadata = {
+  title: "404 - Page Not Found",
+};
+
+// The root layout lives under app/[lang], so unmatched URLs need a full
+// HTML document of their own.
+export default function GlobalNotFound() {
+  return (
+    <html lang={defaultLocale}>
+      <body>
+        <main className={styles.main}>
+          <h1 className={styles.code}>404</h1>
+          <p className={styles.text}>Page not found.</p>
+          <Link href={`/${defaultLocale}`} className={styles.home}>
+            Back to home
+          </Link>
         </main>
-    );
+      </body>
+    </html>
+  );
 }
